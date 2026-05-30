@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Doctor Dashboard</h2>
+
+<div class="card">
+
+<div class="card-body">
+
+<h4>
+
+Total Doctors:
+{{ total_doctors }}
+
+</h4>
+
+</div>
+
+</div>
+
+<br>
+
+<a href="/doctors/add/"
+class="btn btn-success">
+
+Add Doctor
+
+</a>
+
+<a href="/doctors/list/"
+class="btn btn-primary">
+
+Doctor List
+
+</a>
+
+{% endblock %}

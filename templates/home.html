@@ -1,0 +1,361 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+.hero{
+
+    background-image:
+    linear-gradient(
+    rgba(0,0,0,0.6),
+    rgba(0,0,0,0.6)),
+    url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d');
+
+    background-size:cover;
+    background-position:center;
+
+    color:white;
+
+    padding:120px 20px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+}
+
+.hero h1{
+    font-size:55px;
+    font-weight:bold;
+}
+
+.module-icon{
+    font-size:70px;
+}
+
+</style>
+
+
+
+<div class="hero mb-5">
+
+    <h1>
+
+        Hospital Management System
+
+    </h1>
+
+    <p class="lead">
+
+        Complete Healthcare Management Solution
+
+    </p>
+
+    <a href="/accounts/login/"
+       class="btn btn-primary btn-lg">
+
+        Login
+
+    </a>
+
+    <a href="/accounts/register/"
+       class="btn btn-success btn-lg">
+
+        Register
+
+    </a>
+
+</div>
+
+<!-- MODULES -->
+
+<div class="row g-4">
+
+    <!-- LOGIN -->
+
+    <div class="col-md-3">
+
+        <div class="card shadow-lg">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-box-arrow-in-right text-primary module-icon"></i>
+
+                <h4 class="mt-3">
+                    Login
+                </h4>
+
+                <a href="/accounts/login/"
+                   class="btn btn-primary">
+
+                    Open
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- REGISTER -->
+
+    <div class="col-md-3">
+
+        <div class="card shadow-lg">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-person-plus-fill text-success module-icon"></i>
+
+                <h4 class="mt-3">
+                    Register
+                </h4>
+
+                <a href="/accounts/register/"
+                   class="btn btn-success">
+
+                    Open
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- DOCTORS -->
+
+    <div class="col-md-3">
+
+        <div class="card shadow-lg">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-person-badge-fill text-danger module-icon"></i>
+
+                <h4 class="mt-3">
+                    Doctors
+                </h4>
+
+                <a href="/doctors/list/"
+                   class="btn btn-danger">
+
+                    Open
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ADMIN -->
+
+    <div class="col-md-3">
+
+        <div class="card shadow-lg">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-speedometer2 text-dark module-icon"></i>
+
+                <h4 class="mt-3">
+                    Admin
+                </h4>
+
+                <a href="/dashboard/"
+                   class="btn btn-dark">
+
+                    Open
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SECOND ROW -->
+
+<div class="row mt-4 g-4">
+
+    <div class="col-md-3">
+
+        <div class="card shadow-lg">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-calendar-check-fill text-warning module-icon"></i>
+
+                <h4>
+                    Appointment
+                </h4>
+
+                <a href="/appointments/book/"
+                   class="btn btn-warning">
+
+                    Open
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow-lg">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-file-medical-fill text-success module-icon"></i>
+
+                <h4>
+                    Prescription
+                </h4>
+
+                <a href="/prescriptions/list/"
+                   class="btn btn-success">
+
+                    Open
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow-lg">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-receipt-cutoff text-primary module-icon"></i>
+
+                <h4>
+                    Billing
+                </h4>
+
+                <a href="/prescriptions/bills/"
+                   class="btn btn-primary">
+
+                    Open
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow-lg">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-file-earmark-medical-fill text-info module-icon"></i>
+
+                <h4>
+                    Reports
+                </h4>
+
+                <a href="/reports/list/"
+                   class="btn btn-info text-white">
+
+                    Open
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- STATISTICS -->
+
+<div class="row mt-5 text-center">
+
+    <div class="col-md-3">
+
+        <div class="card bg-primary text-white shadow">
+
+            <div class="card-body">
+
+                <h1>100+</h1>
+
+                <h5>Patients</h5>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card bg-success text-white shadow">
+
+            <div class="card-body">
+
+                <h1>25+</h1>
+
+                <h5>Doctors</h5>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card bg-warning shadow">
+
+            <div class="card-body">
+
+                <h1>500+</h1>
+
+                <h5>Appointments</h5>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card bg-danger text-white shadow">
+
+            <div class="card-body">
+
+                <h1>24/7</h1>
+
+                <h5>Emergency</h5>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Appointment List</h2>
+
+<form method="GET">
+
+<div class="row">
+
+<div class="col-md-3">
+
+<input
+type="text"
+name="patient"
+class="form-control"
+placeholder="Patient Name">
+
+</div>
+
+<div class="col-md-3">
+
+<input
+type="text"
+name="doctor"
+class="form-control"
+placeholder="Doctor Name">
+
+</div>
+
+<div class="col-md-3">
+
+<input
+type="date"
+name="date"
+class="form-control">
+
+</div>
+
+<div class="col-md-2">
+
+<button
+class="btn btn-primary">
+
+Search
+
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+<br>
+
+<table class="table table-striped">
+
+<tr>
+
+<th>Patient</th>
+
+<th>Doctor</th>
+
+<th>Date</th>
+
+<th>Time</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+{% for a in appointments %}
+
+<tr>
+
+<td>{{ a.patient.username }}</td>
+
+<td>{{ a.doctor.doctor_name }}</td>
+
+<td>{{ a.appointment_date }}</td>
+
+<td>{{ a.appointment_time }}</td>
+
+<td>{{ a.status }}</td>
+
+<td>
+
+<a
+href="/appointments/status/{{a.id}}/?status=APPROVED"
+class="btn btn-success btn-sm">
+
+Approve
+
+</a>
+
+<a
+href="/appointments/status/{{a.id}}/?status=COMPLETED"
+class="btn btn-primary btn-sm">
+
+Complete
+
+</a>
+
+<a
+href="/appointments/status/{{a.id}}/?status=CANCELLED"
+class="btn btn-danger btn-sm">
+
+Cancel
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

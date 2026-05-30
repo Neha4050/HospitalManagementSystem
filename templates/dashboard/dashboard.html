@@ -1,0 +1,209 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="text-center mb-4">
+
+        Hospital Admin Dashboard
+
+    </h2>
+
+    <!-- COUNTERS -->
+
+    <div class="row g-4">
+
+        <div class="col-md-2">
+            <div class="card bg-primary text-white shadow">
+                <div class="card-body text-center">
+                    <h1>{{ doctor_count }}</h1>
+                    <h5>Doctors</h5>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-2">
+            <div class="card bg-success text-white shadow">
+                <div class="card-body text-center">
+                    <h1>{{ appointment_count }}</h1>
+                    <h5>Appointments</h5>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-2">
+            <div class="card bg-warning shadow">
+                <div class="card-body text-center">
+                    <h1>{{ prescription_count }}</h1>
+                    <h5>Prescriptions</h5>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-2">
+            <div class="card bg-danger text-white shadow">
+                <div class="card-body text-center">
+                    <h1>{{ bill_count }}</h1>
+                    <h5>Bills</h5>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-2">
+            <div class="card bg-info text-white shadow">
+                <div class="card-body text-center">
+                    <h1>{{ report_count }}</h1>
+                    <h5>Reports</h5>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- APPOINTMENTS -->
+
+    <div class="card mt-5 shadow">
+
+        <div class="card-header bg-primary text-white">
+
+            Appointments
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <tr>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+
+                {% for a in appointments %}
+
+                <tr>
+
+                    <td>{{ a.patient_name }}</td>
+
+                    <td>{{ a.doctor.doctor_name }}</td>
+
+                    <td>{{ a.appointment_date }}</td>
+
+                    <td>{{ a.status }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- PRESCRIPTIONS -->
+
+    <div class="card mt-4 shadow">
+
+        <div class="card-header bg-success text-white">
+
+            Prescriptions
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <tr>
+
+                    <th>Patient</th>
+
+                    <th>Diagnosis</th>
+
+                    <th>Follow Up</th>
+
+                </tr>
+
+                {% for p in prescriptions %}
+
+                <tr>
+
+                    <td>
+                        {{ p.appointment.patient_name }}
+                    </td>
+
+                    <td>
+                        {{ p.diagnosis }}
+                    </td>
+
+                    <td>
+                        {{ p.follow_up_date }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- BILLS -->
+
+    <div class="card mt-4 shadow">
+
+        <div class="card-header bg-danger text-white">
+
+            Billing
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <tr>
+
+                    <th>Invoice</th>
+
+                    <th>Total Amount</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+                {% for bill in bills %}
+
+                <tr>
+
+                    <td>
+                        {{ bill.invoice_number }}
+                    </td>
+
+                    <td>
+                        ₹{{ bill.total_amount }}
+                    </td>
+
+                    <td>
+                        {{ bill.payment_status }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
